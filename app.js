@@ -4,6 +4,7 @@ const step = document.querySelector("#step");
 const detail = document.querySelector("#detail");
 const action = document.querySelector("#action");
 const feedback = document.querySelector("#feedback");
+const renew = document.querySelector("#renew");
 let registration;
 let subscription;
 
@@ -15,6 +16,7 @@ function show(title, instructions, button = "") {
 }
 
 function showSubscription() {
+  renew.hidden = false;
   show("Передай подписку на Mac", "Скопируй данные и выполни на Mac команду codex-push import. Она прочитает буфер обмена и отправит тестовое уведомление.", "Скопировать данные");
 }
 
@@ -35,6 +37,25 @@ async function setup() {
   if (subscription) return showSubscription();
   show("Подключи уведомления", "Разреши системные уведомления для этого iPhone.", "Включить уведомления");
 }
+
+renew.addEventListener("click", async () => {
+  action.disabled = true;
+  renew.disabled = true;
+  try {
+    await subscription.unsubscribe();
+    subscription = null;
+    renew.hidden = true;
+    document.querySelector("#manual").hidden = true;
+    document.querySelector("#data").value = "";
+    feedback.textContent = "";
+    show("Подключи iPhone заново", "Включи уведомления, затем скопируй новые данные и выполни на Mac команду codex-push import.", "Включить уведомления");
+  } catch {
+    feedback.textContent = "Не удалось обновить подписку. Проверь интернет и повтори.";
+  } finally {
+    action.disabled = false;
+    renew.disabled = false;
+  }
+});
 
 action.addEventListener("click", async () => {
   action.disabled = true;
