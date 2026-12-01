@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102329">
+  <meta name="apple-mobile-web-app-title" content="Codex готов">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Codex готов</title>
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <img class="mark" src="./icon-180.png" width="68" height="68" alt="">
+    <h1>Codex готов</h1>
+    <p class="lead">Уведомления на iPhone, когда агент в терминале закончил ответ.</p>
+    <section aria-labelledby="step">
+      <h2 id="step">Подключение iPhone</h2>
+      <p id="detail">В Safari выбери «Поделиться» и «На экран Домой». Открой приложение с новой иконки.</p>
+      <button id="action" hidden></button>
+      <div id="manual" hidden>
+        <label for="data">Данные подключения для твоего Mac</label>
+        <textarea id="data" readonly spellcheck="false"></textarea>
+      </div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
